@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660">
+  <defs>
+    <pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e4e8e3" stroke-width="0.7"/>
+    </pattern>
+    <marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#ffffff" stroke="#2c4a3e" stroke-width="1.5"/>
+    </marker>
+    <marker id="dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#2c4a3e" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="660" fill="#ffffff"/>
+  <rect width="1120" height="660" fill="url(#grid2)"/>
+
+  <rect x="20" y="20" width="1080" height="620" rx="4" fill="none" stroke="#2c4a3e" stroke-width="1.8"/>
+  <path d="M 20 20 H 390 L 372 52 H 20 Z" fill="#eef2ed" stroke="#2c4a3e" stroke-width="1.5"/>
+  <text x="34" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2421">uc</text>
+  <text x="64" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2421">Диаграмма вариантов использования</text>
+
+  <rect x="240" y="68" width="640" height="545" rx="6" fill="#f9faf8" stroke="#2c4a3e" stroke-width="1.8"/>
+  <text x="560" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2421">Сервис ремонта техники «РемТех»</text>
+
+  <g stroke="#2c4a3e" stroke-width="1.6" fill="none">
+    <circle cx="115" cy="180" r="16" fill="#ffffff"/>
+    <line x1="115" y1="196" x2="115" y2="244"/>
+    <line x1="90" y1="212" x2="140" y2="212"/>
+    <line x1="115" y1="244" x2="94" y2="276"/>
+    <line x1="115" y1="244" x2="136" y2="276"/>
+
+    <circle cx="115" cy="405" r="16" fill="#ffffff"/>
+    <line x1="115" y1="421" x2="115" y2="469"/>
+    <line x1="90" y1="437" x2="140" y2="437"/>
+    <line x1="115" y1="469" x2="94" y2="501"/>
+    <line x1="115" y1="469" x2="136" y2="501"/>
+
+    <line x1="115" y1="382" x2="115" y2="298" marker-end="url(#gen)"/>
+
+    <circle cx="1005" cy="330" r="16" fill="#ffffff"/>
+    <line x1="1005" y1="346" x2="1005" y2="394"/>
+    <line x1="980" y1="362" x2="1030" y2="362"/>
+    <line x1="1005" y1="394" x2="984" y2="426"/>
+    <line x1="1005" y1="394" x2="1026" y2="426"/>
+
+    <line x1="145" y1="205" x2="275" y2="150"/>
+    <line x1="145" y1="215" x2="275" y2="225"/>
+    <line x1="145" y1="225" x2="275" y2="300"/>
+
+    <line x1="145" y1="430" x2="275" y2="390"/>
+    <line x1="145" y1="440" x2="275" y2="468"/>
+    <line x1="145" y1="450" x2="275" y2="548"/>
+
+    <line x1="975" y1="345" x2="845" y2="220"/>
+    <line x1="975" y1="355" x2="845" y2="315"/>
+    <line x1="975" y1="365" x2="845" y2="405"/>
+    <line x1="975" y1="375" x2="845" y2="495"/>
+
+    <line x1="510" y1="390" x2="605" y2="390" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+    <line x1="510" y1="468" x2="605" y2="468" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  </g>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2421" text-anchor="middle">
+    <text x="115" y="294" font-weight="700">Посетитель</text>
+    <text x="115" y="519" font-weight="700">Клиент</text>
+    <text x="1005" y="446" font-weight="700">Администратор /</text>
+    <text x="1005" y="462" font-weight="700">Мастер</text>
+
+    <ellipse cx="395" cy="150" rx="120" ry="29" fill="#ffffff" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="395" y="146">Просмотр каталога</text><text x="395" y="162">и цен ремонта</text>
+
+    <ellipse cx="395" cy="225" rx="120" ry="29" fill="#ffffff" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="395" y="221">Поиск и фильтрация</text><text x="395" y="237">моделей</text>
+
+    <ellipse cx="395" cy="300" rx="120" ry="29" fill="#ffffff" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="395" y="296">Регистрация</text><text x="395" y="312">и авторизация</text>
+
+    <ellipse cx="395" cy="390" rx="120" ry="29" fill="#ffffff" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="395" y="386">Оформление заявки</text><text x="395" y="402">на ремонт</text>
+
+    <ellipse cx="395" cy="468" rx="120" ry="29" fill="#ffffff" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="395" y="464">Просмотр статуса</text><text x="395" y="480">своих заявок</text>
+
+    <ellipse cx="395" cy="548" rx="120" ry="29" fill="#ffffff" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="395" y="544">Пересчет стоимости</text><text x="395" y="560">по курсу ЦБ РФ</text>
+
+    <ellipse cx="725" cy="220" rx="120" ry="29" fill="#ffffff" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="725" y="216">Управление заявками</text><text x="725" y="232">и смена статусов</text>
+
+    <ellipse cx="725" cy="315" rx="120" ry="29" fill="#ffffff" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="725" y="311">Просмотр аналитики</text><text x="725" y="327">на базе VIEW</text>
+
+    <ellipse cx="725" cy="390" rx="120" ry="29" fill="#eef2ed" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="725" y="386">Проверка слота</text><text x="725" y="402">и авторасчет суммы</text>
+
+    <ellipse cx="725" cy="468" rx="120" ry="29" fill="#eef2ed" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="725" y="464">Учет остатков</text><text x="725" y="480">запчастей на складе</text>
+
+    <ellipse cx="725" cy="495" rx="120" ry="0" fill="none"/>
+
+    <ellipse cx="725" cy="548" rx="120" ry="29" fill="#ffffff" stroke="#2c4a3e" stroke-width="1.5"/>
+    <text x="725" y="544">Инспектор структуры</text><text x="725" y="560">базы SQLite</text>
+
+    <text x="558" y="382" font-size="11" fill="#2c4a3e">«include»</text>
+    <text x="558" y="460" font-size="11" fill="#2c4a3e">«extend»</text>
+  </g>
+</svg>
