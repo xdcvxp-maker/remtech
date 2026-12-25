@@ -1,0 +1,31 @@
+<section class="api-box">
+  <h2>Справочный пересчет стоимости запчастей</h2>
+  <p>Курс загружается по нажатию кнопки, чтобы карточка и каталог не зависели от сети.</p>
+  <div class="api-controls">
+    <input type="number" id="api-amount" value="5000" min="100" step="100">
+    <button type="button" class="btn" id="load-rates-btn">Проверить курс ЦБ РФ</button>
+  </div>
+  <div id="api-result" class="api-result">Нажмите кнопку для получения данных.</div>
+</section>
+<script>
+document.getElementById("load-rates-btn").addEventListener("click", async () => {
+  const amount = document.getElementById("api-amount").value || 1000;
+  const box = document.getElementById("api-result");
+  box.textContent = "Запрашиваем данные...";
+  try {
+    const res = await fetch(`/api/rates?amount=${encodeURIComponent(amount)}`);
+    const payload = await res.json();
+    if (!res.ok || !payload.ok) {
+      box.textContent = `Сервис курсов временно недоступен: ${payload.error || "ошибка сети"}`;
+      return;
+    }
+    const d = payload.data;
+    const sourceHtml = d.mode === "live"
+      ? ` <a href="${d.source_url}" target="_blank" rel="noopener">Источник: ЦБ РФ</a>`
+      : "";
+    box.innerHTML = `${d.label} (${d.date}): ${d.amount_rub} руб. это примерно ${d.in_usd} USD и ${d.in_eur} EUR.${sourceHtml}`;
+  } catch (e) {
+    box.textContent = "Сервис курсов временно недоступен, попробуйте позже.";
+  }
+});
+</script>

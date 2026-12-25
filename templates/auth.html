@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'login' %}Вход{% else %}Регистрация{% endif %} | РемТех{% endblock %}
+{% block content %}
+<div class="auth-card card">
+  <h1>{% if mode == 'login' %}Вход в личный кабинет{% else %}Регистрация клиента{% endif %}</h1>
+  <form method="post" class="stack-form">
+    {% if mode == 'register' %}
+      <label for="full_name">Имя и фамилия</label>
+      <input id="full_name" type="text" name="full_name" required>
+    {% endif %}
+    <label for="phone">Номер телефона</label>
+    <input id="phone" type="text" name="phone" required placeholder="+79000000000">
+    <label for="password">Пароль</label>
+    <input id="password" type="password" name="password" required>
+    <button type="submit" class="btn">{% if mode == 'login' %}Войти{% else %}Зарегистрироваться{% endif %}</button>
+  </form>
+  <p class="auth-switch">
+    {% if mode == 'login' %}
+      Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a>
+    {% else %}
+      Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>
+    {% endif %}
+  </p>
+</div>
+{% endblock %}

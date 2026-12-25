@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Каталог ремонта | РемТех{% endblock %}
+{% block content %}
+<h1>Каталог моделей и услуг</h1>
+<form class="filter-bar" method="get" action="{{ url_for('catalog') }}">
+  <input type="text" name="q" value="{{ search_query }}" placeholder="Поиск по бренду или модели">
+  <select name="category">
+    <option value="">Все категории</option>
+    {% for cat in categories %}
+      <option value="{{ cat.slug }}" {% if active_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn">Найти</button>
+</form>
+
+<div class="grid-3">
+  {% for m in models %}
+    <article class="card">
+      <img class="model-img" src="{{ url_for('static', filename='images/' + m.svg_name) }}" alt="{{ m.brand }} {{ m.model_name }}">
+      <h3>{{ m.brand }} {{ m.model_name }}</h3>
+      <p class="muted">{{ m.category_name }}, гарантия {{ m.warranty_months }} мес.</p>
+      <p class="price">Базовая работа: {{ "%.0f"|format(m.base_price_rub) }} руб.</p>
+      <a class="btn btn-small" href="{{ url_for('model_detail', model_id=m.id) }}">Записаться</a>
+    </article>
+  {% else %}
+    <p>По вашему запросу модели не найдены.</p>
+  {% endfor %}
+</div>
+{% endblock %}

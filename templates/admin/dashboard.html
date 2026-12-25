@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Панель мастера | РемТех{% endblock %}
+{% block content %}
+<h1>Сводка мастерской</h1>
+<div class="grid-4">
+  <div class="card stat-card"><div class="muted">Всего заявок</div><div class="stat-num">{{ summary.total_orders or 0 }}</div></div>
+  <div class="card stat-card"><div class="muted">Новые</div><div class="stat-num">{{ summary.new_orders or 0 }}</div></div>
+  <div class="card stat-card"><div class="muted">В работе</div><div class="stat-num">{{ summary.active_orders or 0 }}</div></div>
+  <div class="card stat-card"><div class="muted">Выручка, руб.</div><div class="stat-num">{{ "%.0f"|format(summary.revenue_rub or 0) }}</div></div>
+</div>
+
+<h2>Журнал заявок</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Номер</th>
+        <th>Клиент</th>
+        <th>Устройство</th>
+        <th>Слот</th>
+        <th>Сумма</th>
+        <th>Статус</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in orders %}
+        <tr>
+          <td>{{ o.id }}</td>
+          <td>{{ o.client_name }}</td>
+          <td>{{ o.brand }} {{ o.model_name }}</td>
+          <td>{{ o.slot_date }} {{ o.start_time }}</td>
+          <td>{{ "%.0f"|format(o.total_price_rub) }} руб.</td>
+          <td>
+            <form method="post" action="{{ url_for('admin_order_status', order_id=o.id) }}" class="inline-form">
+              <select name="status">
+                {% for st in ['new', 'diagnostics', 'in_repair', 'done', 'cancelled'] %}
+                  <option value="{{ st }}" {% if o.status == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn btn-small">Сохранить</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">Заявок пока нет.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Склад запчастей</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Наименование</th>
+        <th>Цена, руб.</th>
+        <th>Остаток</th>
+        <th>Состояние</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in parts %}
+        <tr>
+          <td>{{ p.name }}</td>
+          <td>{{ "%.0f"|format(p.price_rub) }}</td>
+          <td>{{ p.stock_qty }}</td>
+          <td>{{ p.stock_state }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

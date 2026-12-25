@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}РемТех{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}">РемТех</a>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}">Главная</a>
+        <a href="{{ url_for('catalog') }}">Каталог ремонта</a>
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('cabinet') }}">Мои заявки</a>
+          {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}">Панель мастера</a>
+            <a href="{{ url_for('admin_database') }}">База данных</a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}">Выход</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Вход</a>
+          <a class="btn btn-small" href="{{ url_for('register') }}">Регистрация</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alerts">
+          {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">РемТех, мастерская ремонта техники. Запись онлайн и учет гарантии.</div>
+  </footer>
+</body>
+</html>

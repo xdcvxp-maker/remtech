@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки | РемТех{% endblock %}
+{% block content %}
+<h1>Мои заявки на ремонт</h1>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Номер</th>
+        <th>Устройство</th>
+        <th>Дата приема</th>
+        <th>Неисправность</th>
+        <th>Статус</th>
+        <th>Итого, руб.</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in orders %}
+        <tr>
+          <td>{{ o.id }}</td>
+          <td>{{ o.brand }} {{ o.model_name }}</td>
+          <td>{{ o.slot_date }} {{ o.start_time }}</td>
+          <td>{{ o.symptoms }}</td>
+          <td><span class="badge badge-{{ o.status }}">{{ o.status }}</span></td>
+          <td>{{ "%.0f"|format(o.total_price_rub) }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">Заявок пока нет. Выберите устройство в каталоге.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}РемТех: ремонт ноутбуков, смартфонов и приставок{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Честный ремонт техники с записью на удобный час</h1>
+    <p>Выберите модель устройства, опишите проблему и закрепите время у мастера. Все этапы видны в личном кабинете.</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('catalog') }}">Выбрать устройство</a>
+      <a class="btn btn-outline" href="{{ url_for('register') }}">Создать аккаунт</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="{{ url_for('static', filename='images/hero-workshop.svg') }}" alt="Схема мастерской РемТех">
+  </div>
+</section>
+
+<section class="section">
+  <h2>Направления ремонта</h2>
+  <div class="grid-3">
+    {% for cat in categories %}
+      <a class="card link-card" href="{{ url_for('catalog', category=cat.slug) }}">
+        <h3>{{ cat.name }}</h3>
+        <p>{{ cat.description }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2>Популярные модели</h2>
+  <div class="grid-3">
+    {% for m in models %}
+      <article class="card">
+        <img class="model-img" src="{{ url_for('static', filename='images/' + m.svg_name) }}" alt="{{ m.brand }} {{ m.model_name }}">
+        <h3>{{ m.brand }} {{ m.model_name }}</h3>
+        <p class="muted">{{ m.category_name }}</p>
+        <p class="price">от {{ "%.0f"|format(m.base_price_rub) }} руб.</p>
+        <a class="btn btn-small" href="{{ url_for('model_detail', model_id=m.id) }}">Оформить заявку</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% include "_project_api.html" %}
+{% endblock %}

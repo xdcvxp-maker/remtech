@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Инспектор SQLite | РемТех{% endblock %}
+{% block content %}
+<h1>Структура базы данных SQLite</h1>
+
+<h2>Таблицы</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Таблица</th>
+        <th>Строк</th>
+        <th>Внешних ключей</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in inspector.tables %}
+        <tr>
+          <td>{{ t.name }}</td>
+          <td>{{ t.rows }}</td>
+          <td>{{ t.fk_count }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Представления</h2>
+{% for v in inspector.views %}
+  <div class="card sql-card">
+    <h3>{{ v.name }}</h3>
+    <pre>{{ v.sql }}</pre>
+  </div>
+{% endfor %}
+
+<h2>Триггеры</h2>
+{% for tr in inspector.triggers %}
+  <div class="card sql-card">
+    <h3>{{ tr.name }} ({{ tr.tbl_name }})</h3>
+    <pre>{{ tr.sql }}</pre>
+  </div>
+{% endfor %}
+{% endblock %}
